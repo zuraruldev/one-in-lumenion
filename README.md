@@ -1,5 +1,7 @@
 # One in Lumenion
 
+**Play the daily game:** [lumenion.cc.cd](https://lumenion.cc.cd)
+
 A browser game about finding the less obvious answer. Name a planet, a lunar phase or a chess piece before the timer runs out. Each accepted answer lifts Lume toward Galaxy.
 
 This repository contains a **standalone demo** with two replayable rounds. It runs entirely in the browser. No account, API key or database is needed.
