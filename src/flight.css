@@ -1,0 +1,354 @@
+.backdrop,
+.world,
+.flight-field,
+.shade,
+.streaks,
+.sparks {
+  position: absolute;
+  inset: 0;
+}
+.backdrop {
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.world {
+  will-change: transform;
+}
+.world picture {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.world picture + picture {
+  mask-image: linear-gradient(to bottom, black 83%, transparent 100%);
+}
+.world img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.world img[src$='.png'] {
+  image-rendering: pixelated;
+}
+.shade {
+  background: linear-gradient(#0b052d66, transparent 19%, transparent 65%, #090723e6);
+}
+.sparks {
+  inset-block: -30%;
+  overflow: hidden;
+}
+.flight-field {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.lume {
+  position: absolute;
+  top: 24%;
+  --top-edge: max(calc(var(--top) + 64px), 102px);
+  --bottom-edge: max(env(safe-area-inset-bottom), 64px);
+  translate: -50% -50%;
+  z-index: 1;
+  min-width: 44px;
+  width: clamp(52px, min(10.5svh, 16vw), 102px);
+  aspect-ratio: 1;
+  padding: 0;
+  touch-action: none;
+  cursor: grab;
+  transition:
+    left 0.56s cubic-bezier(0.2, 0.9, 0.28, 1),
+    top 0.56s cubic-bezier(0.2, 0.9, 0.28, 1),
+    filter 0.22s,
+    rotate 0.24s;
+}
+main:not([data-state='home']) .lume {
+  width: min(10svh, 16vw, 96px);
+}
+.lume.recoiling .spring {
+  animation: lume-recoil 0.36s ease-out;
+}
+.lume.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+.sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  pointer-events: none;
+  animation: bob 4.2s ease-in-out infinite;
+}
+.lume img {
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  box-shadow:
+    0 0 0 4px var(--ink),
+    0 7px 0 4px var(--ink);
+  transition: opacity 180ms ease-out;
+}
+.lume .gold {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.golden .lume .gold {
+  opacity: 1;
+}
+.golden .lume img:first-child {
+  opacity: 0;
+}
+.lume::before,
+.lume::after,
+.spark {
+  content: '';
+  position: absolute;
+  width: 19px;
+  aspect-ratio: 1;
+  background: #fff5ad;
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    60% 30%,
+    70% 30%,
+    70% 40%,
+    100% 40%,
+    100% 60%,
+    70% 60%,
+    70% 70%,
+    60% 70%,
+    60% 100%,
+    40% 100%,
+    40% 70%,
+    30% 70%,
+    30% 60%,
+    0 60%,
+    0 40%,
+    30% 40%,
+    30% 30%,
+    40% 30%
+  );
+}
+.lume::before {
+  right: 132%;
+  top: 5%;
+}
+.lume::after {
+  left: 136%;
+  top: 55%;
+  width: 28px;
+}
+.spark {
+  background: #fff8d7;
+}
+.gain {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 5px #211738;
+  text-shadow: 0 3px #211738;
+  font:
+    clamp(25px, 4svh, 42px)/1 Jersey,
+    monospace;
+  pointer-events: none;
+  z-index: 2;
+  max-width: 94%;
+  text-align: center;
+}
+.answer-echo {
+  display: block;
+  margin-bottom: 4px;
+  padding-inline: 3px;
+  color: #fff8de;
+  font:
+    clamp(16px, 2.2svh, 22px)/1.1 Pixel,
+    monospace;
+  -webkit-text-stroke: 3px #211738;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.golden .score span,
+.gain {
+  color: var(--reward);
+}
+.flying .lume {
+  filter: drop-shadow(0 0 9px var(--reward));
+}
+.flying .tiers button.chosen {
+  background: #634777;
+  border-color: var(--reward);
+}
+.impact .lume img {
+  animation: charge 0.38s linear both;
+}
+.impact .score {
+  animation: kick 0.36s linear;
+}
+.gain,
+.streaks {
+  animation: reward-in 120ms ease-out both, reward-out 220ms var(--landing) ease-in-out forwards;
+}
+.impact .gain {
+  animation: pop 0.46s ease-out, reward-out 220ms var(--landing) ease-in-out forwards;
+}
+.impact .streaks {
+  background: radial-gradient(ellipse at 50% 110%, #ffbd4038, transparent 65%);
+}
+.streaks {
+  overflow: hidden;
+  pointer-events: none;
+}
+.streaks i {
+  position: absolute;
+  top: -45px;
+  width: 3px;
+  background: linear-gradient(transparent, var(--reward));
+  animation: rush var(--speed) linear infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(3px) rotate(-9deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(7deg);
+  }
+}
+@keyframes charge {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  45%,
+  75% {
+    transform: translateX(-6px) scale(1.15);
+  }
+  30%,
+  60%,
+  90% {
+    transform: translateX(6px) scale(1.1);
+  }
+}
+@keyframes kick {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: translateX(4px);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+@keyframes lume-recoil {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translate(-9px, 5px) rotate(-14deg) scale(0.94);
+  }
+  50% {
+    transform: translate(8px, -3px) rotate(12deg) scale(0.96);
+  }
+  80% {
+    transform: translate(-4px, 2px) rotate(-5deg);
+  }
+}
+@keyframes pop {
+  from {
+    scale: 0.7;
+  }
+  65% {
+    scale: 1.18;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes reward-in {
+  from { opacity: 0; }
+}
+@keyframes reward-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes rush {
+  to {
+    transform: translateY(calc(100svh + 90px));
+  }
+}
+@media (max-width: 700px) {
+  main:not([data-state='home']) .lume {
+    width: min(9svh, 15vw);
+  }
+  .gain {
+    top: 39%;
+    font-size: clamp(19px, 5.7vw, 26px);
+  }
+}
+@media (max-height: 735px) {
+  main:not([data-state='home']) .lume {
+    width: 8svh;
+  }
+  .gain {
+    top: 36%;
+    font-size: 22px;
+  }
+}
+@media (orientation: landscape) and (max-height: 530px) {
+  .lume {
+    width: 10svh;
+  }
+  main:not([data-state='home']) .lume {
+    width: min(12svh, 10vw);
+  }
+  .gain {
+    left: 15.5%;
+    top: 65%;
+    font-size: 19px;
+    white-space: normal;
+    width: 26%;
+  }
+}
+.still * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.perfect .sprite::after,
+.perfect .sprite::before {
+  content: '';
+  position: absolute;
+  inset: 50%;
+  translate: -50% -50%;
+  width: 8px;
+  height: 8px;
+  color: #ffdf55;
+  box-shadow: 0 -65px, 46px -46px, 65px 0, 46px 46px, 0 65px, -46px 46px, -65px 0, -46px -46px;
+  animation: galaxy-burst 1050ms ease-out both;
+  opacity: 0;
+}
+.perfect .sprite::after {
+  animation-delay: 220ms;
+  rotate: 22.5deg;
+  color: #fff8de;
+}
+@keyframes galaxy-burst {
+  0% { opacity: 0; transform: scale(0.65); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: scale(2.3); }
+}
+.still .sprite::before, .still .sprite::after { animation: none; }

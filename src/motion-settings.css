@@ -1,0 +1,76 @@
+.settings-trigger {
+  display: grid;
+  place-items: center;
+  width: 46px;
+}
+.settings { width: min(440px, calc(100% - 28px)); }
+.settings fieldset { margin: 16px 0 0; border: 0; padding: 0; }
+.settings legend { padding: 0 0 9px; color: #ffe276; font-size: 17px; }
+.settings label {
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  padding: 9px;
+  gap: 12px;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.settings label:has(:checked) { border-color: #ffe276; background: #382e5a; }
+.settings label:focus-within { outline: 2px solid white; outline-offset: 1px; }
+.settings label:hover { background: #483862; }
+.settings input { width: 19px; height: 19px; accent-color: #ffdf69; cursor: pointer; flex: none; }
+.settings small { display: block; font-size: 15px; color: #dfd6f6; }
+.settings p { font-size: 15px; margin-bottom: 0; }
+@media (max-width: 420px) {
+  .tools { gap: 6px; }
+  .tools .help { padding-inline: 6px; }
+  .motion, .settings-trigger, .sound-toggle { width: 44px; }
+  .score { gap: 4px; }
+  .score small { display: none; }
+}
+main[data-keyboard] .deck:not(.recap) {
+  bottom: calc(var(--keyboard-inset) + 8px);
+  top: auto;
+  max-height: max(120px, calc(var(--visible-height) - 138px));
+  overflow: auto;
+  padding-block: 5px;
+}
+main[data-keyboard] .prompt-box { margin: 6px 0; padding: 6px 9px; }
+main[data-keyboard] .prompt-text { font-size: 16px; line-height: 1.1; }
+main[data-keyboard] .prompt-note { display: none; }
+main[data-keyboard] .timer-bar { margin-top: 4px; height: 5px; }
+main[data-keyboard] .tier-drawer { margin-top: 0; }
+main[data-keyboard] .round-head { gap: 4px; flex-direction: row; }
+main[data-keyboard]:not([data-state='home']) .lume {
+  top: calc(var(--visible-top) + 91px) !important;
+  width: 45px;
+}
+main[data-keyboard] .hud { top: calc(var(--visible-top) + 6px); }
+main[data-keyboard] .answer-echo { display: none; }
+main[data-keyboard] .gain {
+  top: calc(var(--visible-top) + 120px);
+  font-size: 19px;
+}
+main[data-keyboard] .combo-text { display: inline; margin-left: 6px; font-size: 16px; }
+main[data-keyboard] .round-head h2 { font-size: 20px; }
+main[data-keyboard] .round-meta { gap: 5px; }
+main[data-keyboard] .slots { gap: 2px; }
+main[data-keyboard] .slots li { min-width: 20px; height: 23px; font-size: 16px; }
+main[data-keyboard] .timer { height: 24px; min-width: 36px; font-size: 18px; padding: 0 3px; }
+@media (max-width: 360px) {
+  main[data-keyboard] .slots { display: none; }
+}
+main[data-keyboard='short'] .deck:not(.recap) {
+  max-height: calc(var(--visible-height) - 67px);
+}
+main[data-keyboard='short'] .prompt-box { margin: 3px 0; padding-block: 2px; }
+main[data-keyboard='short'] .timer-bar { display: none; }
+main[data-keyboard='short'] .slots { display: none; }
+@media (orientation: landscape) and (max-height: 530px) {
+  main[data-keyboard] .gain { top: calc(var(--visible-top) + var(--visible-height) * 0.8); }
+  main[data-keyboard] .combo-text { display: none; }
+}
+@media (orientation: portrait) {
+  main[data-keyboard='short'] .deck:not(.recap) { max-height: calc(var(--visible-height) - 130px); }
+  main[data-keyboard='short'] .gain { top: calc(var(--visible-top) + 110px); }
+}
